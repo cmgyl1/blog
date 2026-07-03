@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的博客</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+    <div class="container">
+        <a href="/" class="logo">My Blog</a>
+        <div>
+            <a href="/" class="nav-link">首页</a>
+            <a href="/new" class="nav-link">写文章</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>📝 个人博客</h1>
+    <p>记录技术成长，分享学习心得</p>
+</div>
+
+<div class="container">
+    <div class="categories">
+        <a th:each="cat : ${categories}" th:href="@{/(category=${cat})}"
+           th:classappend="${cat == currentCategory} ? 'active' : ''"
+           th:text="${cat}">分类</a>
+        <a th:if="${currentCategory != null}" href="/" style="color:#e74c3c;border-color:#e74c3c;">× 清除筛选</a>
+    </div>
+
+    <div class="card" th:each="article : ${articles}">
+        <h2><a th:href="@{/article/{id}(id=${article.id})}" th:text="${article.title}">标题</a></h2>
+        <div class="meta">
+            <span th:text="${#temporals.format(article.createdAt, 'yyyy-MM-dd HH:mm')}">日期</span>
+            <span class="tag" th:if="${article.category != null and !article.category.isEmpty()}"
+                  th:text="${article.category}">分类</span>
+        </div>
+        <p th:text="${#strings.abbreviate(#strings.replace(article.content, '<[^>]*>', '', ''), 180)}">摘要</p>
+        <div class="card-actions">
+            <a th:href="@{/article/{id}(id=${article.id})}">阅读全文 →</a>
+            <a th:href="@{/edit/{id}(id=${article.id})}">编辑</a>
+            <a th:href="@{/delete/{id}(id=${article.id})}" style="color:#e74c3c;"
+               onclick="return confirm('确定删除？')">删除</a>
+        </div>
+    </div>
+
+    <div class="empty" th:if="${#lists.isEmpty(articles)}">
+        <p>还没有文章</p>
+        <a href="/new" class="btn" style="margin-top:16px;">写第一篇</a>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>Powered by Spring Boot · © 2025</p>
+    </div>
+</footer>
+</body>
+</html>

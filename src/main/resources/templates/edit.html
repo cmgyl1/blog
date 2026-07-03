@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:if="${article.id == null}">写文章</title>
+    <title th:unless="${article.id == null}">编辑文章</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+    <div class="container">
+        <a href="/" class="logo">My Blog</a>
+        <div>
+            <a href="/" class="nav-link">首页</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container" style="margin-top:30px;">
+    <div class="card">
+        <h2 th:if="${article.id == null}" style="margin-bottom:16px;">📝 写新文章</h2>
+        <h2 th:unless="${article.id == null}" style="margin-bottom:16px;">✏️ 编辑文章</h2>
+        <form th:action="@{/save}" th:object="${article}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label>标题</label>
+                <input type="text" th:field="*{title}" placeholder="输入文章标题" required />
+            </div>
+
+            <div class="form-group">
+                <label>分类</label>
+                <input type="text" th:field="*{category}" list="categoryList" placeholder="例如：Java、Python、随笔" />
+                <datalist id="categoryList">
+                    <option th:each="cat : ${categories}" th:value="${cat}"></option>
+                </datalist>
+            </div>
+
+            <div class="form-group">
+                <label>内容（支持纯文本）</label>
+                <textarea th:field="*{content}" placeholder="开始写作..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn">发布文章</button>
+            <a href="/" class="btn" style="background:#636e72;margin-left:8px;">取消</a>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>Powered by Spring Boot · © 2025</p>
+    </div>
+</footer>
+</body>
+</html>
