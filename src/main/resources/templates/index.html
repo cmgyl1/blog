@@ -37,7 +37,7 @@
             <span class="tag" th:if="${article.category != null and !article.category.isEmpty()}"
                   th:text="${article.category}">分类</span>
         </div>
-        <p th:text="${#strings.abbreviate(#strings.replace(article.content, '<[^>]*>', '', ''), 180)}">摘要</p>
+        <p th:text="${#strings.abbreviate(article.content, 180)}">摘要</p>
         <div class="card-actions">
             <a th:href="@{/article/{id}(id=${article.id})}">阅读全文 →</a>
             <a th:href="@{/edit/{id}(id=${article.id})}">编辑</a>
